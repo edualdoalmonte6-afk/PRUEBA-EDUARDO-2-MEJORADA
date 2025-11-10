@@ -1,0 +1,146 @@
+/* ======== VARIABLES Y ESTILOS GLOBALES ======== */
+:root {
+    --primary-color: #007bff;
+    --bg-light: #f8f9fa;
+    --text-light: #212529;
+    --bg-dark: #343a40;
+    --text-dark: #f8f9fa;
+}
+
+body {
+    padding-top: 56px; /* Ajuste para el navbar fijo */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ======== MODO DARK ======== */
+body.dark {
+    --bg-light: #343a40;
+    --text-light: #f8f9fa;
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.dark .bg-light {
+    background-color: #212529 !important; /* Un gris un poco más oscuro para las secciones */
+}
+
+body.dark .card {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+    border-color: var(--primary-color);
+}
+
+body.dark .navbar {
+    background-color: var(--bg-dark) !important;
+}
+
+body.dark .navbar-brand,
+body.dark .nav-link {
+    color: var(--text-dark) !important;
+}
+
+body.dark i {
+    color: var(--text-dark);
+}
+
+body.dark .text-dark {
+    color: var(--text-light) !important;
+}
+
+/* Forzamos el color de los iconos sociales que tienen clases de color de Bootstrap */
+body.dark .fa-github.text-dark {
+    color: var(--text-dark) !important;
+}
+body.dark .fa-linkedin.text-primary,
+body.dark .experience-card .fa-building.text-primary {
+    color: var(--primary-color) !important;
+}
+body.dark .fa-twitter.text-info {
+    color: #17a2b8 !important;
+}
+body.dark .fa-instagram.text-danger {
+    color: #dc3545 !important;
+}
+
+/* ======== ANIMACIONES ======== */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+/* ======== SECCIONES ESPECÍFICAS ======== */
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+.hero h1 {
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.hero-image {
+    border: 5px solid white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Proyectos Section */
+.project-card {
+    border: 2px solid transparent;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-color: var(--primary-color);
+    animation: heartbeat 3s infinite ease-in-out;
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 123, 255, 0.2);
+    animation-play-state: paused;
+}
+
+/* Experiencia Section */
+.experience-card {
+    border: 1px solid var(--primary-color);
+}
+
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero .lead {
+        font-size: 1rem;
+    }
+    .display-5 {
+       font-size: 2.2rem;
+    }
+}
+
+/* ======== ACCESIBILIDAD ======== */
+/* Estilo de foco visible para todos los elementos interactivos */
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.25);
+}
